@@ -35,7 +35,7 @@ export default function Hero() {
             {(
               [
                 ["+3", t.home.statYearsLabel],
-                ["+5", t.home.statProjectsLabel],
+                ["+10", t.home.statProjectsLabel],
               ] as [string, string][]
             ).map(([v, l]) => (
               <div className="hero_main_center_stats_item" key={l}>
