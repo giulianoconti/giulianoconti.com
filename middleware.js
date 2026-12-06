@@ -1,8 +1,8 @@
-// Vercel Edge Middleware: serves the pre-rendered locale HTML for /?lang=en|pt.
+// Vercel Edge Middleware: serves the pre-rendered locale HTML for /?lang=es|pt.
 // vercel.json rewrites can't do this because "/" matches the static index.html first.
 export const config = { matcher: "/" };
 
-const LOCALES = ["en", "pt"];
+const LOCALES = ["es", "pt"];
 
 export default function middleware(request) {
   const url = new URL(request.url);

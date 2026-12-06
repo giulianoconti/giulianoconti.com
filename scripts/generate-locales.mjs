@@ -4,19 +4,19 @@ import { resolve } from "path";
 const dist = resolve(process.cwd(), "dist");
 
 const locales = {
-  en: {
-    htmlLang: "en",
+  es: {
+    htmlLang: "es-AR",
     title: "Giuliano Conti - Software Engineer",
     description:
-      "Software Engineer based in Resistencia, Argentina. I build websites and web apps for businesses — landing pages, login and admin panels. Available for projects.",
+      "Software Engineer en Resistencia, Argentina. Construyo sitios web y apps para negocios: landing pages, login y panel admin. Disponible para proyectos.",
     ogDescription:
-      "I build websites and web apps for businesses that want to grow online — fast, modern, and no technical hassle. Available for new projects.",
-    ogImage: "https://giulianoconti.com/assets/og-image-en.jpg",
-    ogLocale: "en_US",
-    ogAlt: "Giuliano Conti - Software Engineer — portfolio preview",
+      "Construyo sitios web y aplicaciones para negocios que quieren crecer online, rápidos, modernos y sin vueltas técnicas. Disponible para nuevos proyectos.",
+    ogImage: "https://giulianoconti.com/assets/og-image-es.jpg",
+    ogLocale: "es_AR",
+    ogAlt: "Giuliano Conti - Ingeniero de Software: vista previa del portfolio",
     jobTitle: "Software Engineer",
     jsonLdDescription:
-      "Software Engineer based in Resistencia, Argentina. I build websites and web apps for businesses — landing pages, login and admin panels. Available for projects.",
+      "Software Engineer en Resistencia, Argentina. Construyo sitios web y apps para negocios: landing pages, login y panel admin. Disponible para proyectos.",
   },
   pt: {
     htmlLang: "pt-BR",

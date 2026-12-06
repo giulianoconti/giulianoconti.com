@@ -228,6 +228,11 @@
           &.experience_sticky_row_right_card--reverse .experience_sticky_row_right_card_link {
             @include desktop {
               flex-direction: row-reverse;
+
+              // Image sits on the right: mirror the tilt so it faces the copy.
+              .experience_sticky_row_right_card_link_image {
+                --tilt-y: -1;
+              }
             }
 
             // .experience_sticky_row_right_card_link_image {
@@ -251,7 +256,7 @@
             .experience_sticky_row_right_card_link_group_item:not(:hover)
             .experience_sticky_row_right_card_link_image
             > img {
-            transform: scale(1.15);
+            transform: var(--tilt-rest);
           }
 
           .experience_sticky_row_right_card_link {
@@ -278,11 +283,21 @@
               border-color: var(--rule);
 
               .experience_sticky_row_right_card_link_image > img {
-                transform: scale(1.25);
+                transform: var(--tilt-hover);
               }
             }
 
+            // Screenshots are flat (browser frame included); the 3D tilt is
+            // applied here so it can mirror depending on which side of the
+            // card the image sits. --tilt-y: 1 faces right, -1 faces left.
             .experience_sticky_row_right_card_link_image {
+              --tilt-y: 1;
+              --tilt-rest: perspective(2000px) rotateX(24deg) rotateY(calc(var(--tilt-y) * 16deg))
+                rotateZ(calc(var(--tilt-y) * -7deg)) scale(0.8);
+              // Same function list as --tilt-rest so the transition interpolates
+              // smoothly; hover settles the screenshot fully flat.
+              --tilt-hover: perspective(2000px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.9);
+
               aspect-ratio: 3 / 2;
               border-radius: max(0.5vw, 8px);
               object-fit: cover;
@@ -308,10 +323,10 @@
 
               & > img {
                 aspect-ratio: 3 / 2;
-                border-radius: max(0.5vw, 8px);
-                object-fit: cover;
-                transform: scale(1.15);
-                transition: transform 0.2s ease;
+                filter: drop-shadow(0 12px 24px rgb(0 0 0 / 0.35));
+                object-fit: contain;
+                transform: var(--tilt-rest);
+                transition: transform 0.4s ease;
                 width: 100%;
               }
             }
@@ -341,7 +356,7 @@
 
                 &:hover {
                   .experience_sticky_row_right_card_link_image > img {
-                    transform: scale(1.25);
+                    transform: var(--tilt-hover);
                   }
 
                   .experience_sticky_row_right_card_link_group_item_meta_name {

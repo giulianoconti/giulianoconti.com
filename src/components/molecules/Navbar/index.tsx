@@ -57,20 +57,20 @@ export default function Navbar() {
 
           <div className="nav_lang">
             <button
-              aria-current={locale === "es" ? "true" : undefined}
-              className={`nav_lang_link ${locale === "es" ? "nav_lang_current" : ""}`}
-              onClick={setLang("es")}
-              type="button"
-            >
-              ES
-            </button>
-            <button
               aria-current={locale === "en" ? "true" : undefined}
               className={`nav_lang_link ${locale === "en" ? "nav_lang_current" : ""}`}
               onClick={setLang("en")}
               type="button"
             >
               EN
+            </button>
+            <button
+              aria-current={locale === "es" ? "true" : undefined}
+              className={`nav_lang_link ${locale === "es" ? "nav_lang_current" : ""}`}
+              onClick={setLang("es")}
+              type="button"
+            >
+              ES
             </button>
             <button
               aria-current={locale === "pt" ? "true" : undefined}

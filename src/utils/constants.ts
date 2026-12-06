@@ -13,6 +13,7 @@ export const CLINIS_WEBSITE_URL = "https://clinis.com.ar";
 export const MATI_WEBSITE_URL = "https://estudiojuridicorrg.com.ar";
 export const GIANE_WEBSITE_URL = "https://kinegiane.com.ar";
 export const MERCAT_WEBSITE_URL = "https://mercat.cl";
+export const PORTALHQ_WEBSITE_URL = "https://www.portalhq.io";
 export const UWIGO_WEBSITE_URL = "https://app.uwigo.com";
 export const PROTELAB_WEBSITE_URL = "https://protelab.com.ar";
 
@@ -23,6 +24,7 @@ export const EXPERIENCE_CLINIS_ASSET = "/assets/experience-clinis.webp";
 export const EXPERIENCE_MATI_ASSET = "/assets/experience-mati.webp";
 export const EXPERIENCE_GIANE_ASSET = "/assets/experience-giane.webp";
 export const EXPERIENCE_MERCAT_ASSET = "/assets/experience-cc-mercat.webp";
+export const EXPERIENCE_PORTALHQ_ASSET = "/assets/experience-portalhq.webp";
 export const EXPERIENCE_UWIGO_ASSET = "/assets/experience-uwigo.webp";
 export const EXPERIENCE_PROTELAB_ASSET = "/assets/experience-protelab.webp";
 

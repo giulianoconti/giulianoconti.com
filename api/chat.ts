@@ -157,7 +157,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const locale: Locale = body.locale === "en" || body.locale === "pt" ? body.locale : "es";
+  const locale: Locale = body.locale === "es" || body.locale === "pt" ? body.locale : "en";
   const messages = (body.messages ?? []).slice(-MAX_MESSAGES).map(m => ({
     role: m.role === "assistant" ? ("assistant" as const) : ("user" as const),
     content: String(m.content ?? "").slice(0, MAX_MESSAGE_LENGTH),

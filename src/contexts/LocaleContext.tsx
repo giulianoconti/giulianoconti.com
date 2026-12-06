@@ -50,6 +50,8 @@ type Translations = {
     gleniDate: string;
     mercat: string;
     mercatDesc: string;
+    portalhq: string;
+    portalhqDesc: string;
     uwigo: string;
     uwigoDesc: string;
   };
@@ -125,6 +127,8 @@ const translations: Record<Locale, Translations> = {
       gleniDate: "2026 - Present",
       mercat: "Mercat - Command Center",
       mercatDesc: "Migrated Mercat's admin panel to TypeScript, adding role-based permissions and 7.5x faster deploys.",
+      portalhq: "Portal",
+      portalhqDesc: "Maintaining Portal's React Native and Web wallet SDKs: MPC signing, passkeys and on/off-ramps.",
       uwigo: "UWIGO",
       uwigoDesc: "Modernizing UWIGO, a Chilean accounting ERP: Django REST API and a new Next.js frontend.",
     },
@@ -194,6 +198,8 @@ const translations: Record<Locale, Translations> = {
       gleniDate: "2026 - Presente",
       mercat: "Mercat - Command Center",
       mercatDesc: "Migré el panel admin de Mercat a TypeScript, con permisos por rol y deploys 7,5x más rápidos.",
+      portalhq: "Portal",
+      portalhqDesc: "Mantengo los SDKs de wallet de Portal (React Native y Web): firma MPC, passkeys y on/off-ramps.",
       uwigo: "UWIGO",
       uwigoDesc: "Modernizo UWIGO, un ERP contable chileno: backend Django a API REST y nuevo front en Next.js.",
     },
@@ -263,6 +269,9 @@ const translations: Record<Locale, Translations> = {
       gleniDate: "2026 - Presente",
       mercat: "Mercat - Command Center",
       mercatDesc: "Migrei o painel admin da Mercat para TypeScript, com permissões e deploys 7,5x mais rápidos.",
+      portalhq: "Portal",
+      portalhqDesc:
+        "Mantenho os SDKs de wallet da Portal (React Native e Web): assinatura MPC, passkeys e on/off-ramps.",
       uwigo: "UWIGO",
       uwigoDesc: "Modernizo o UWIGO, um ERP contábil chileno: backend Django em API REST e novo front em Next.js.",
     },
@@ -293,8 +302,9 @@ type LocaleContextValue = {
 };
 
 const LOCALE_PARAM = "lang";
-const DEFAULT_LOCALE: Locale = "es";
-const VALID_LOCALES: Locale[] = ["es", "en", "pt"];
+const DEFAULT_LOCALE: Locale = "en";
+const VALID_LOCALES: Locale[] = ["en", "es", "pt"];
+const HTML_LANG: Record<Locale, string> = { en: "en", es: "es-AR", pt: "pt-BR" };
 
 function getLocaleFromUrl(): Locale {
   if (typeof window === "undefined") return DEFAULT_LOCALE;
@@ -337,6 +347,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
     window.history.replaceState({}, "", url.pathname + url.search + url.hash);
   }, []);
+
+  // Keep <html lang> in sync on client-side switches (the server only sets it
+  // on first load via the pre-rendered locale HTML).
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[locale];
+  }, [locale]);
 
   const t = translations[locale];
   return <LocaleContext.Provider value={{ locale, setLocale, t }}>{children}</LocaleContext.Provider>;
