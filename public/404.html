@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Not found - Giuliano Conti</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      body {
+        align-items: center;
+        background: #000;
+        color: #d7dae0;
+        display: flex;
+        font:
+          15px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        justify-content: center;
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      main {
+        background: #0c0d0f;
+        border: 1px solid rgb(255 255 255 / 0.1);
+        border-radius: 12px;
+        max-width: 560px;
+        overflow: hidden;
+        width: 100%;
+      }
+      .bar {
+        background: #16181b;
+        border-bottom: 1px solid rgb(255 255 255 / 0.06);
+        color: #8b8f96;
+        font-size: 13px;
+        padding: 8px 14px;
+        text-align: center;
+      }
+      .body {
+        padding: 18px 20px 22px;
+      }
+      p {
+        margin: 0 0 6px;
+        overflow-wrap: anywhere;
+      }
+      .prompt {
+        color: #b6f24a;
+      }
+      .muted {
+        color: #8b8f96;
+      }
+      a {
+        color: #7cc7ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bar">giuliano — zsh</div>
+      <div class="body">
+        <p><span class="prompt">giuliano@portfolio ~ %</span> cd <span id="path">this-page</span></p>
+        <p>cd: no such file or directory</p>
+        <p class="muted">Error 404 · page not found.</p>
+        <p><span class="prompt">giuliano@portfolio ~ %</span> <a href="/">cd ~ ↩</a></p>
+      </div>
+    </main>
+    <script>
+      document.getElementById("path").textContent = location.pathname;
+    </script>
+  </body>
+</html>
