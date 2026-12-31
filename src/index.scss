@@ -70,6 +70,10 @@ html {
 // what scrolls there.
 html {
   overscroll-behavior: none;
+  // iOS Safari enlarges long blocks of text in landscape on its own: the
+  // terminal came out huge next to normal-sized buttons. Sizes are ours.
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
