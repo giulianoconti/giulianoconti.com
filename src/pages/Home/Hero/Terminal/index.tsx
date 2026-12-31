@@ -483,7 +483,9 @@ export default function Terminal({ locale, ref, onFocusChange, autoplay = true }
         return (
           <>
             <p>
-              <span className="terminal_strong">Giuliano Conti</span> · {t.home.subheader} @ Gleni
+              {/* The role stays on one line: on phones "@ Gleni" wrapped alone. */}
+              <span className="terminal_strong">Giuliano Conti</span> ·{" "}
+              <span className="terminal_nowrap">{t.home.subheader} @ Gleni</span>
             </p>
             <p className="terminal_muted">{t.home.tagline}</p>
           </>

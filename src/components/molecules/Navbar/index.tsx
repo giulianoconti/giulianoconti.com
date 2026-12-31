@@ -76,7 +76,9 @@ export default function Navbar() {
               <button
                 key={code}
                 aria-current={locale === code ? "true" : undefined}
-                aria-label={name}
+                // Starts with the visible text, so voice control ("click EN")
+                // still finds it.
+                aria-label={`${code.toUpperCase()}, ${name}`}
                 className={`nav_lang_link ${locale === code ? "nav_lang_current" : ""}`}
                 lang={code}
                 onClick={setLang(code)}

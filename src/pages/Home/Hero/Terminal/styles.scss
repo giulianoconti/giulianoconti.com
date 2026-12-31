@@ -17,6 +17,10 @@
   text-align: left;
   width: 100%;
 
+  .terminal_nowrap {
+    white-space: nowrap;
+  }
+
   p {
     margin: 0;
     // Avoid a lone word on the last line of wrapped output.

@@ -112,7 +112,7 @@ const translations: Record<Locale, Translations> = {
         clear: "clear the screen",
       },
       about: [
-        "+3 years building web and mobile apps and SDKs with React, Next.js and React Native.",
+        "3+ years building web and mobile apps and SDKs with React, Next.js and React Native.",
         "Today I maintain Portal's wallet SDKs at Gleni: MPC signing, passkeys and on/off-ramps.",
       ],
       location: "Resistencia, Argentina · remote",
