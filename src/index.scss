@@ -65,6 +65,13 @@ html {
   -webkit-backdrop-filter: none !important;
 }
 
+// No rubber band or pull-to-refresh: the page is one screen, and on iOS
+// pulling it down dragged everything away. It belongs on <html>, which is
+// what scrolls there.
+html {
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -78,7 +85,7 @@ body {
   font-weight: 400;
   overflow-x: hidden;
   scrollbar-width: none;
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
 }
 
 #root {

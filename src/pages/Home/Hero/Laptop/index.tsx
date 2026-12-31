@@ -266,16 +266,13 @@ function MenubarIcons() {
         <circle cx="4.9" cy="4.9" r="3.6" />
         <path d="M7.6 7.6L10.6 10.6" />
       </svg>
-      {/* Control Center: an outlined toggle with its knob left over a solid
-          one with a hollow knob right */}
-      <svg {...icon} width={14} viewBox="0 0 14 12" strokeWidth={1.4}>
-        <mask id="laptop-cc">
-          <rect width="14" height="12" fill="#fff" />
-          <circle cx="10.9" cy="8.9" r="1.5" fill="#000" />
-        </mask>
-        <rect x="0.7" y="0.7" width="12.6" height="4.8" rx="2.4" />
-        <circle cx="3.1" cy="3.1" r="1.5" fill="currentColor" stroke="none" />
-        <rect x="0" y="6" width="14" height="6" rx="3" fill="currentColor" stroke="none" mask="url(#laptop-cc)" />
+      {/* Control Center: two outlined toggles, each with a ring at one end
+          (left on top, right below) */}
+      <svg {...icon} width={14} viewBox="0 0 14 12" strokeWidth={1.3}>
+        <rect x="0.65" y="0.65" width="12.7" height="4.7" rx="2.35" />
+        <rect x="0.65" y="6.65" width="12.7" height="4.7" rx="2.35" />
+        <circle cx="3" cy="3" r="1.4" />
+        <circle cx="11" cy="9" r="1.4" />
       </svg>
     </>
   );
