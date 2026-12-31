@@ -1,5 +1,3 @@
-@use "./breakpoints" as *;
-
 // Puts the blur on its own ::before layer instead of directly on the
 // element, so content padding/background can stay separate from the blur.
 // IMPORTANT: no `isolation: isolate` here — that creates a new backdrop
@@ -9,7 +7,7 @@
 // below the element's own in-flow content.
 // Caller must already set its own `position` (relative/absolute/fixed) —
 // this mixin only adds the blur layer, it doesn't touch layout.
-@mixin blur-panel($blur: 16px, $bg: rgba(20, 20, 20, 0.3)) {
+@mixin blur-panel($blur: 16px, $bg: var(--panel-bg)) {
   &::before {
     background-color: $bg;
     -webkit-backdrop-filter: blur($blur);
@@ -20,29 +18,9 @@
     position: absolute;
     z-index: -1;
   }
-}
 
-$section-padding-x: 16px;
-$section-padding-x-tablet: 60px;
-$section-padding-x-desktop: 90px;
-$section-padding-x-big-desktop: 13.5vw;
-
-@mixin section-padding-x {
-  padding-left: $section-padding-x;
-  padding-right: $section-padding-x;
-
-  @include tablet {
-    padding-left: $section-padding-x-tablet;
-    padding-right: $section-padding-x-tablet;
-  }
-
-  @include desktop {
-    padding-left: $section-padding-x-desktop;
-    padding-right: $section-padding-x-desktop;
-  }
-
-  @include big-desktop {
-    padding-left: max(#{$section-padding-x-big-desktop}, calc(($section-padding-x-big-desktop - 1200px) / 2));
-    padding-right: max(#{$section-padding-x-big-desktop}, calc(($section-padding-x-big-desktop - 1200px) / 2));
+  // Lite mode turns the blur off: a solid backing keeps the panel visible.
+  [data-lite="true"] &::before {
+    background-color: var(--panel-solid);
   }
 }

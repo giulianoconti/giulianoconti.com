@@ -6,12 +6,16 @@ export default defineConfig({
   plugins: [react()],
   build: {
     chunkSizeWarningLimit: 1100,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes("node_modules/three/")) return "three";
-          if (id.includes("@react-three/fiber")) return "r3f-fiber";
-          if (id.includes("@react-three/drei")) return "r3f-drei";
+        advancedChunks: {
+          groups: [
+            // React must win over the 3D group (higher priority): drei depends
+            // on it, and if React lands in the 3D chunk the main bundle has to
+            // download all of three.js before it can render any content.
+            { name: "react", test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 2 },
+            { name: "three", test: /node_modules[\\/](three|@react-three)[\\/]/, priority: 1 },
+          ],
         },
       },
     },

@@ -10,7 +10,7 @@ console.warn = (...args: unknown[]) => {
 import { LocaleProvider } from "./contexts/LocaleContext.tsx";
 import { ThemeProvider } from "./contexts/ThemeContext.tsx";
 import { LiteModeProvider } from "./contexts/LiteModeContext.tsx";
-import { Navbar, Footer } from "./components/molecules";
+import { Navbar } from "./components/molecules";
 import Home from "./pages/Home/index.tsx";
 import "./index.scss";
 
@@ -33,7 +33,6 @@ createRoot(document.getElementById("root")!).render(
       <LocaleProvider>
         <Navbar />
         <Home />
-        <Footer />
       </LocaleProvider>
     </LiteModeProvider>
   </ThemeProvider>,

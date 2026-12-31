@@ -1,109 +1,37 @@
-# Giuliano's Portfolio - CV
+# giulianoconti.com
 
-#
+Personal portfolio of Giuliano Conti, Software Engineer. The whole page is a terminal: on desktop it runs on the screen of a 3D laptop (with a clickable 3D keyboard); on phones, in lite mode or with reduced motion it is a flat terminal. Commands: `help`, `whoami`, `about`, `experience`, `projects`, `skills`, `contact`, `cv`, `clear`.
 
-A modern, interactive 3D portfolio built with React, TypeScript, and Three.js. Features smooth animations, project showcases with interactive tooltips, and multi-language support.
+## Stack
 
-## 🚀 Features
+React 19 · TypeScript · Vite · Three.js with React Three Fiber and Drei · SCSS. Deployed on Vercel.
 
-- **3D Interactive Scene** – WebGL-powered hero section using Three.js and React Three Fiber
-- **Smooth Scroll** – Lenis integration for butter-smooth scrolling experience
-- **Project Showcase** – Interactive tooltips in footer with project details, tech stack, and links
-- **Multi-language Support** – English/Spanish/Portuguese
-- **Responsive Design** – Mobile-first approach with SCSS breakpoints
-- **Modern Stack** – React 19, TypeScript, Vite for fast development
-
-## 📁 Project Structure
+## Structure
 
 ```
 src/
-├── components/
-│   ├── molecules/
-│   │   ├── Footer/        # Footer with project tooltips
-│   │   └── Navbar/        # Navigation bar
-│   └── atoms/             # Reusable UI components
-├── pages/
-│   └── Home/              # Main page sections
-│       ├── Hero/          # 3D hero section
-│       ├── About/         # About section
-│       ├── Experience/    # Work experience
-│       ├── Contact/       # Contact section
-│       └── Scene/         # Three.js scene setup
-├── contexts/
-│   └── LocaleContext.tsx  # Language/locale management
-├── icons/                 # SVG icon components
-├── styles/                # Global SCSS
-└── utils/                 # Constants, interfaces, helpers
+├── components/molecules/Navbar/   # Logo, contact links, theme / language / lite toggles
+├── contexts/                      # Locale (en/es/pt + all copy), theme, lite mode
+├── pages/Home/
+│   ├── IsoGrid/                   # SVG background
+│   └── Hero/
+│       ├── Terminal/              # The terminal (commands, history, caret, autoplay)
+│       └── Laptop/                # 3D laptop + keyboard (lazy loaded, desktop only)
+├── icons/                         # SVG icon components
+├── styles/                        # SCSS breakpoints, typography, blur panel
+└── utils/                         # Constants (links, CV paths), analytics
+scripts/generate-locales.mjs       # Builds index-es.html / index-pt.html with localized meta tags
+middleware.js                      # Vercel edge: serves those files for /?lang=es|pt
 ```
 
-## 🛠️ Setup & Installation
+Copy lives in `src/contexts/LocaleContext.tsx`. The CV PDFs are in `public/assets/Giuliano_Conti_CV-{en,es,pt}.pdf`. `public/llms.txt` repeats the profile as plain text for AI assistants: update it along with the experience copy.
 
-```bash
-# Install dependencies
-pnpm install
+## Scripts
 
-# Start development server
-pnpm dev
-
-# Build for production
-pnpm build
-
-# Preview production build
-pnpm preview
-
-# Lint code
-pnpm lint
-```
-
-## 🎨 Tech Stack
-
-- **Frontend**: React 19, TypeScript
-- **Build Tool**: Vite
-- **3D Graphics**: Three.js, React Three Fiber, React Three Drei
-- **Styling**: SCSS with CSS variables
-- **Scrolling**: Lenis
-
-## 📋 Scripts
-
-| Command        | Description                      |
-| -------------- | -------------------------------- |
-| `pnpm dev`     | Start Vite dev server            |
-| `pnpm build`   | Build for production             |
-| `pnpm preview` | Preview production build locally |
-| `pnpm lint`    | Run ESLint                       |
-
-## 🌐 Localization
-
-The portfolio supports multiple languages through `LocaleContext`. Currently configured for:
-
-- English
-- Spanish
-
-Add new languages by extending the locale context and translation maps.
-
-## 📂 Key Components
-
-- **Footer**: Interactive project showcase with hover tooltips
-- **Navbar**: Navigation with mobile support
-- **Hero Section**: 3D scene with Three.js
-- **About/Experience**: Portfolio content sections
-- **Contact**: Contact information and CTA
-
-## 📱 Responsive Breakpoints
-
-Configured in `src/styles/_breakpoints.scss`:
-
-- Mobile (default)
-- Tablet
-- Desktop
-
-## 🔧 Development Notes
-
-- Uses CSS modules via SCSS `@use` for styling
-- Icons are reusable React components with TypeScript support
-- Three.js scene is optimized for performance with lazy loading
-- Project data managed in `utils/constants.ts`
-
-## 📄 License
-
-Personal portfolio project.
+| Command        | Description                                |
+| -------------- | ------------------------------------------ |
+| `pnpm dev`     | Vite dev server                            |
+| `pnpm build`   | Production build plus localized HTML files |
+| `pnpm preview` | Preview the production build               |
+| `pnpm lint`    | ESLint                                     |
+| `pnpm format`  | Prettier                                   |

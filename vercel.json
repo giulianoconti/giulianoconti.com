@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/:lang(pt|es|en).html",
-      "destination": "/",
+      "destination": "/?lang=:lang",
       "permanent": true
     },
     {
@@ -11,8 +11,8 @@
       "permanent": true
     },
     {
-      "source": "/docs/:file(.*\\.pdf)",
-      "destination": "/docs/modelos-colaboracion-terminos.html",
+      "source": "/docs/:path*",
+      "destination": "/",
       "permanent": true
     }
   ]

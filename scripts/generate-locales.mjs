@@ -8,61 +8,68 @@ const locales = {
     htmlLang: "es-AR",
     title: "Giuliano Conti - Software Engineer",
     description:
-      "Software Engineer en Resistencia, Argentina. Construyo sitios web y apps para negocios: landing pages, login y panel admin. Disponible para proyectos.",
+      "Ingeniero de Software en Gleni, en Resistencia, Argentina. Construyo apps web, mobile y SDKs con React, Next.js y React Native.",
     ogDescription:
-      "Construyo sitios web y aplicaciones para negocios que quieren crecer online, rápidos, modernos y sin vueltas técnicas. Disponible para nuevos proyectos.",
+      "Ingeniero de Software con React, Next.js y React Native: SDKs de wallets, un ERP contable y apps web. Explorá mi experiencia desde una terminal.",
     ogImage: "https://giulianoconti.com/assets/og-image-es.jpg",
     ogLocale: "es_AR",
     ogAlt: "Giuliano Conti - Ingeniero de Software: vista previa del portfolio",
     jobTitle: "Software Engineer",
     jsonLdDescription:
-      "Software Engineer en Resistencia, Argentina. Construyo sitios web y apps para negocios: landing pages, login y panel admin. Disponible para proyectos.",
+      "Ingeniero de Software en Gleni, en Resistencia, Argentina. Construyo apps web, mobile y SDKs con React, Next.js y React Native.",
   },
   pt: {
     htmlLang: "pt-BR",
     title: "Giuliano Conti - Engenheiro de Software",
     description:
-      "Engenheiro de Software em Resistência, Argentina. Construo sites e apps para negócios — landing pages, login e painel admin. Disponível para novos projetos.",
+      "Engenheiro de Software na Gleni, em Resistência, Argentina. Construo apps web, mobile e SDKs com React, Next.js e React Native.",
     ogDescription:
-      "Construo sites e aplicações para negócios que querem crescer online — rápidos, modernos e sem complicações técnicas. Disponível para novos projetos.",
+      "Engenheiro de Software com React, Next.js e React Native: SDKs de wallets, um ERP contábil e apps web. Explore minha experiência a partir de um terminal.",
     ogImage: "https://giulianoconti.com/assets/og-image-pt.jpg",
     ogLocale: "pt_BR",
     ogAlt: "Giuliano Conti - Engenheiro de Software — prévia do portfólio",
     jobTitle: "Engenheiro de Software",
     jsonLdDescription:
-      "Engenheiro de Software em Resistência, Argentina. Construo sites e apps para negócios — landing pages, login e painel admin. Disponível para novos projetos.",
+      "Engenheiro de Software na Gleni, em Resistência, Argentina. Construo apps web, mobile e SDKs com React, Next.js e React Native.",
   },
 };
 
 const base = readFileSync(resolve(dist, "index.html"), "utf-8");
 
-for (const [lang, meta] of Object.entries(locales)) {
+for (const [lang, m] of Object.entries(locales)) {
   let html = base;
 
   const pageUrl = `https://giulianoconti.com/?lang=${lang}`;
 
-  html = html.replace(/(<html[^>]*lang=")[^"]*"/, `$1${meta.htmlLang}"`);
+  // Tags may be split over several lines by Prettier, hence \s+ between
+  // attributes. Every replacement must match: a silent miss would ship the
+  // English text in a localized page.
+  const set = (pattern, value) => {
+    if (!pattern.test(html)) throw new Error(`generate-locales: no match for ${pattern} (${lang})`);
+    html = html.replace(pattern, `$1${value}`);
+  };
+  const meta = (attr, key, value) => set(new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*`), value);
+
+  set(/(<html[^>]*lang=")[^"]*/, m.htmlLang);
   // Self-referencing canonical/URLs so Google indexes each locale separately (hreflang requires it)
-  html = html.replace(/(<link rel="canonical" href=")[^"]*"/, `$1${pageUrl}"`);
-  html = html.replace(/(<meta property="og:url" content=")[^"]*"/, `$1${pageUrl}"`);
-  html = html.replace(/(<meta name="twitter:url" content=")[^"]*"/, `$1${pageUrl}"`);
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`);
-  html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${meta.description}"`);
-  html = html.replace(/(<meta property="og:title" content=")[^"]*"/, `$1${meta.title}"`);
-  html = html.replace(/(<meta property="og:description" content=")[^"]*"/, `$1${meta.ogDescription}"`);
-  html = html.replace(/(<meta property="og:image" content=")[^"]*"/, `$1${meta.ogImage}"`);
-  html = html.replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${meta.ogAlt}"`);
-  html = html.replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${meta.ogLocale}"`);
-  html = html.replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${meta.title}"`);
-  html = html.replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${meta.ogDescription}"`);
-  html = html.replace(/(<meta name="twitter:image" content=")[^"]*"/, `$1${meta.ogImage}"`);
-  html = html.replace(/(<meta name="twitter:image:alt" content=")[^"]*"/, `$1${meta.ogAlt}"`);
-  // JSON-LD: jobTitle
-  html = html.replace(/"jobTitle": "[^"]*"/, `"jobTitle": "${meta.jobTitle}"`);
-  // JSON-LD: Person.description (first "description" key in the LD block)
-  html = html.replace(/("description": ")[^"]*Resistencia[^"]*/, `$1${meta.jsonLdDescription}`);
-  // JSON-LD: Person.image
-  html = html.replace(/("image": "https:\/\/giulianoconti\.com\/assets\/og-image)[^"]*/, `$1-${lang}.jpg`);
+  set(/(<link\s+rel="canonical"\s+href=")[^"]*/, pageUrl);
+  set(/(<title>)[^<]*/, m.title);
+  meta("property", "og:url", pageUrl);
+  meta("name", "twitter:url", pageUrl);
+  meta("name", "description", m.description);
+  meta("property", "og:title", m.title);
+  meta("property", "og:description", m.ogDescription);
+  meta("property", "og:image", m.ogImage);
+  meta("property", "og:image:alt", m.ogAlt);
+  meta("property", "og:locale", m.ogLocale);
+  meta("name", "twitter:title", m.title);
+  meta("name", "twitter:description", m.ogDescription);
+  meta("name", "twitter:image", m.ogImage);
+  meta("name", "twitter:image:alt", m.ogAlt);
+  // JSON-LD
+  set(/("jobTitle": ")[^"]*/, m.jobTitle);
+  set(/("description": ")[^"]*Resistencia[^"]*/, m.jsonLdDescription);
+  set(/("image": "https:\/\/giulianoconti\.com\/assets\/og-image)[^"]*/, `-${lang}.jpg`);
 
   writeFileSync(resolve(dist, `index-${lang}.html`), html);
   console.log(`✓ dist/index-${lang}.html`);

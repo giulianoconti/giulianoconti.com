@@ -1,0 +1,52 @@
+# Giuliano Conti
+
+> Software Engineer at Gleni. 3+ years building web and mobile apps and SDKs with React, Next.js and React Native. Based in Resistencia, Argentina; works remotely (UTC−3). Open to new roles.
+
+The site at https://giulianoconti.com is an interactive terminal; this file holds the same information as plain text.
+
+## Experience
+
+- **Software Engineer · Gleni** (2026 – present)
+  - Maintaining Portal's React Native and Web wallet SDKs: MPC signing, passkeys and on/off-ramps.
+  - Modernizing UWIGO, a Chilean accounting ERP: Django REST API and a new Next.js frontend.
+  - Migrated Mercat's admin panel to TypeScript, adding role-based permissions and 7.5x faster deploys.
+- **Software Engineer · Freelance** (2026)
+  - Built ProteLab's online store for sports supplements, with Mercado Pago checkout and an admin panel.
+  - Built a catalog website for used and new vehicles for sale, boosting the dealer's visibility and sales.
+  - Static sites for local professionals: instant loading, local SEO and bookings.
+- **Frontend Engineer · xLabs** (2023 – 2026)
+  - Co-built WormholeScan's UI, a cross-chain explorer for millions of transactions and analytics.
+  - Improved the reliability of Portal Bridge by testing cross-chain transactions and fixing bugs.
+  - Built the xLabs website for staking (e.g. SOL), collaborating on improving its features and interface.
+
+## Skills
+
+- Frontend: React, React Native, Next.js, TypeScript, JavaScript, Web3
+- Styling: CSS, Sass, Tailwind
+- Backend: Node.js, Python, Django REST Framework, Express, Supabase
+- Testing: Jest, Vitest, Playwright
+- Tools: Git, Docker, Vite, pnpm, Figma, Vercel
+
+## Languages
+
+Spanish (native), English, Portuguese.
+
+## Projects
+
+- [portalhq.io](https://www.portalhq.io): wallet SDKs, React Native
+- [app.uwigo.com](https://app.uwigo.com): ERP, Next.js + Django
+- [mercat.food](https://mercat.food): admin panel, TypeScript
+- [wormholescan.io](https://wormholescan.io): cross-chain explorer
+- [portalbridge.com](https://portalbridge.com): cross-chain bridge
+- [xlabs.xyz](https://xlabs.xyz): staking, Web3
+- [protelab.com.ar](https://protelab.com.ar): e-commerce, Mercado Pago
+- [clinis.com.ar](https://clinis.com.ar): car dealership, Supabase
+
+## Contact and CV
+
+- [LinkedIn](https://www.linkedin.com/in/giulianoconti)
+- [GitHub](https://github.com/giulianoconti)
+- Email: giuliconti1@gmail.com
+- [CV (English, PDF)](https://giulianoconti.com/assets/Giuliano_Conti_CV-en.pdf)
+- [CV (Spanish, PDF)](https://giulianoconti.com/assets/Giuliano_Conti_CV-es.pdf)
+- [CV (Portuguese, PDF)](https://giulianoconti.com/assets/Giuliano_Conti_CV-pt.pdf)

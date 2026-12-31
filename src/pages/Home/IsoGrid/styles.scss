@@ -1,0 +1,102 @@
+.iso_grid {
+  --iso-line: rgb(255 255 255 / 0.055);
+  --iso-top: rgb(255 255 255 / 0.07);
+  --iso-edge: rgb(255 255 255 / 0.14);
+  --iso-side: rgb(255 255 255 / 0.04);
+  --iso-side-dark: rgb(255 255 255 / 0.02);
+  --iso-shadow: rgb(0 0 0 / 0.5);
+
+  inset: 0;
+  // Fade out towards the edges: the floor is only around the laptop.
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 40%, transparent 95%);
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+
+  svg {
+    display: block;
+  }
+
+  .iso_grid_shadow {
+    fill: var(--iso-shadow);
+  }
+
+  .iso_grid_tile {
+    animation: iso-float 9s ease-in-out infinite;
+    transform: translateY(-8px);
+
+    path {
+      transition:
+        fill 0.5s ease,
+        stroke 0.5s ease;
+    }
+
+    .iso_grid_tile_top {
+      fill: var(--iso-top);
+      stroke: var(--iso-edge);
+    }
+
+    .iso_grid_tile_side {
+      fill: var(--iso-side);
+    }
+
+    .iso_grid_tile_side--dark {
+      fill: var(--iso-side-dark);
+    }
+
+    &.iso_grid_tile--accent {
+      --iso-top: color-mix(in srgb, var(--accent) 15%, transparent);
+      --iso-edge: color-mix(in srgb, var(--accent) 35%, transparent);
+      --iso-side: color-mix(in srgb, var(--accent) 8%, transparent);
+      --iso-side-dark: color-mix(in srgb, var(--accent) 5%, transparent);
+    }
+  }
+
+  [data-lite="true"] & .iso_grid_tile {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iso_grid_tile {
+      animation: none;
+    }
+  }
+
+  // Zoomed into the laptop: only the terminal matters.
+  [data-zoomed] & {
+    opacity: 0.35;
+  }
+
+  [data-theme="light"] & {
+    --iso-line: rgb(0 0 0 / 0.06);
+    --iso-top: rgb(255 255 255 / 0.95);
+    --iso-edge: rgb(0 0 0 / 0.1);
+    --iso-side: rgb(0 0 0 / 0.05);
+    --iso-side-dark: rgb(0 0 0 / 0.09);
+    --iso-shadow: rgb(0 0 0 / 0.06);
+
+    .iso_grid_tile--accent {
+      --iso-top: color-mix(in srgb, var(--accent) 28%, #fff);
+      --iso-edge: color-mix(in srgb, var(--accent) 45%, transparent);
+      --iso-side: color-mix(in srgb, var(--accent) 30%, transparent);
+      --iso-side-dark: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+  }
+}
+
+@keyframes iso-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+// Over a floating tile (see the easter egg in IsoGrid).
+.iso_grid--hover body {
+  cursor: pointer;
+}

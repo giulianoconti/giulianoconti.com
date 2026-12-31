@@ -1,6 +1,17 @@
-@use "./styles/breakpoints" as *;
-@use "./styles/layout" as *;
-@use "./styles/typography" as *;
+@font-face {
+  font-family: "Roboto";
+  font-weight: 100 900;
+  font-style: normal;
+  src: url("/fonts/roboto-var.woff2") format("woff2-variations");
+  font-display: swap;
+}
+@font-face {
+  font-family: "RobotoMono";
+  font-weight: 100 700;
+  font-style: normal;
+  src: url("/fonts/robotomono-var.woff2") format("woff2-variations");
+  font-display: swap;
+}
 
 *,
 *::before,
@@ -15,41 +26,14 @@
   --text: #fff;
   --muted: rgba(255, 255, 255, 0.46);
   --border: rgba(255, 255, 255, 0.09);
-  --card: #0b0b0b;
-  --card-hover: #111;
   --accent: #a3e635;
-  --accent-dim: rgba(163, 230, 53, 0.12);
-  --accent-badge-text: #000;
-  --feat-card: #0a0f07;
-  --rule: rgba(255, 255, 255, 0.15);
-  --eyebrow: rgba(255, 255, 255, 0.5);
-  --body-text: rgba(255, 255, 255, 0.46);
-  --step-bg: rgba(255, 255, 255, 0.02);
-  --step-border: rgba(255, 255, 255, 0.08);
-  --chip-bg: rgba(255, 255, 255, 0.07);
-  --card-hover-bg: rgba(255, 255, 255, 0.07);
-  --nav-bg: rgba(20, 20, 20, 0.35);
-  --nav-text: rgba(255, 255, 255, 0.65);
-  --nav-text-active: #fff;
-  --mobile-menu-bg: rgba(10, 10, 10, 0.96);
-  --mobile-link-border: rgba(255, 255, 255, 0.08);
-  --mobile-link-text: #fff;
-  --hamburger-bg: #fff;
-  --wa-border: rgba(163, 230, 53, 0.5);
-  --wa-text: rgba(163, 230, 53, 0.8);
-  --wa-hover-bg: rgba(163, 230, 53, 0.1);
-  --wa-hover-text: #a3e635;
-  --contact-em: rgba(255, 255, 255, 0.7);
-  --contact-link-text: rgba(255, 255, 255, 0.7);
-  --contact-link-hover: rgba(255, 255, 255, 0.85);
-  --entry-hover-border: rgba(255, 255, 255, 0.18);
-  --entry-hover-bg: rgba(255, 255, 255, 0.05);
-  --entry-primary-border: rgba(163, 230, 53, 0.25);
-  --entry-primary-bg: rgba(163, 230, 53, 0.04);
-  --entry-primary-hover-border: rgba(163, 230, 53, 0.4);
-  --entry-primary-hover-bg: rgba(163, 230, 53, 0.07);
-  --footer-bg: rgba(0, 0, 0, 0.1);
-  --footer-border: rgba(0, 0, 0, 0.2);
+  // Opaque (7% text over bg), so the moving background never shows through.
+  --chip-bg: #121212;
+  // Floating navbar panels.
+  --panel-bg: rgba(20, 20, 20, 0.3);
+  --panel-solid: rgb(30 30 30 / 0.92);
+  --panel-fg: #fff;
+  --panel-hover: rgb(255 255 255 / 0.12);
 }
 
 [data-theme="light"] {
@@ -57,47 +41,23 @@
   --text: #0d0d0d;
   --muted: rgba(0, 0, 0, 0.58);
   --border: rgba(0, 0, 0, 0.12);
-  --card: #e2e1db;
-  --card-hover: #d4d3cd;
   --accent: #6fb105;
-  --accent-dim: rgba(58, 110, 0, 0.1);
-  --accent-badge-text: #fff;
-  --feat-card: #e3ecda;
-  --rule: rgba(0, 0, 0, 0.14);
-  --eyebrow: rgba(0, 0, 0, 0.55);
-  --body-text: rgba(0, 0, 0, 0.65);
-  --step-bg: rgba(0, 0, 0, 0.025);
-  --step-border: rgba(0, 0, 0, 0.1);
-  --chip-bg: rgba(0, 0, 0, 0.07);
-  --card-hover-bg: rgba(0, 0, 0, 0.05);
-  --nav-bg: rgba(228, 227, 222, 0.72);
-  --nav-text: rgba(0, 0, 0, 0.6);
-  --nav-text-active: #000;
-  --mobile-menu-bg: rgba(240, 239, 234, 0.98);
-  --mobile-link-border: rgba(0, 0, 0, 0.1);
-  --mobile-link-text: #0d0d0d;
-  --hamburger-bg: #0d0d0d;
-  --wa-border: rgba(45, 110, 0, 0.4);
-  --wa-text: rgba(40, 100, 0, 0.9);
-  --wa-hover-bg: rgba(45, 110, 0, 0.08);
-  --wa-hover-text: #3a6e00;
-  --contact-em: rgba(0, 0, 0, 0.5);
-  --contact-link-text: rgba(0, 0, 0, 0.62);
-  --contact-link-hover: rgba(0, 0, 0, 0.85);
-  --entry-hover-border: rgba(0, 0, 0, 0.16);
-  --entry-hover-bg: rgba(0, 0, 0, 0.04);
-  --entry-primary-border: rgba(58, 110, 0, 0.3);
-  --entry-primary-bg: rgba(58, 110, 0, 0.05);
-  --entry-primary-hover-border: rgba(58, 110, 0, 0.45);
-  --entry-primary-hover-bg: rgba(58, 110, 0, 0.09);
-  --footer-bg: rgba(255, 255, 255, 0.1);
-  --footer-border: rgba(255, 255, 255, 0.2);
+  --chip-bg: #fbfbf9;
+  --panel-bg: rgb(255 255 255 / 0.55);
+  --panel-solid: rgb(255 255 255 / 0.95);
+  --panel-fg: #1a1a1a;
+  --panel-hover: rgb(0 0 0 / 0.07);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: max(8vh, 64px);
-  scrollbar-gutter: stable;
+}
+
+// Keyboard focus ring (mouse clicks don't show it).
+:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 [data-lite="true"] * {
@@ -137,4 +97,12 @@ button {
   cursor: pointer;
   border: none;
   background: none;
+}
+
+// Theme switch: ThemeContext animates the new snapshot as a growing circle,
+// so the default cross-fade is turned off.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

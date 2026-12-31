@@ -13,14 +13,15 @@ export function trackLanguageChange(language: Locale): void {
   track("language_change", { language });
 }
 
-export function trackSectionView(section: string, language: Locale): void {
-  track("section_view", { section, language });
-}
-
-export function trackSocialClick(platform: string, location: "hero" | "footer"): void {
+export function trackSocialClick(platform: string, location: "nav"): void {
   track("social_click", { platform, location });
 }
 
-export function trackProjectClick(project: string, language: Locale): void {
-  track("project_click", { project, language });
+// Only known command names are sent, never what the visitor typed.
+export function trackCommand(command: string, source: "typed" | "chip"): void {
+  track("terminal_command", { command, source });
+}
+
+export function trackCvDownload(source: "terminal" | "link"): void {
+  track("cv_download", { source });
 }

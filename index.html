@@ -9,7 +9,7 @@
     <meta name="author" content="Giuliano Conti" />
     <meta
       name="description"
-      content="Software Engineer based in Resistencia, Argentina. I build websites and web apps for businesses — landing pages, login and admin panels. Available for projects."
+      content="Software Engineer at Gleni, based in Resistencia, Argentina. I build web and mobile apps and SDKs with React, Next.js and React Native."
     />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="google-site-verification" content="OlKxSTim_H5JxcqBLtaqQ9EWgnK3Y5947Rqyti3AsCw" />
@@ -35,7 +35,7 @@
     <meta property="og:title" content="Giuliano Conti - Software Engineer" />
     <meta
       property="og:description"
-      content="I build websites and web apps for businesses that want to grow online — fast, modern, and no technical hassle. Available for new projects."
+      content="Software Engineer working with React, Next.js and React Native: wallet SDKs, an accounting ERP and web apps. Explore my experience from a terminal."
     />
     <meta property="og:image" content="https://giulianoconti.com/assets/og-image-en.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -49,7 +49,7 @@
     <meta name="twitter:title" content="Giuliano Conti - Software Engineer" />
     <meta
       name="twitter:description"
-      content="I build websites and web apps for businesses that want to grow online — fast, modern, and no technical hassle. Available for new projects."
+      content="Software Engineer working with React, Next.js and React Native: wallet SDKs, an accounting ERP and web apps. Explore my experience from a terminal."
     />
     <meta name="twitter:image" content="https://giulianoconti.com/assets/og-image-en.jpg" />
     <meta name="twitter:image:alt" content="Giuliano Conti - Software Engineer — portfolio preview" />
@@ -65,7 +65,7 @@
         "url": "https://giulianoconti.com",
         "image": "https://giulianoconti.com/assets/og-image-en.jpg",
         "jobTitle": "Software Engineer",
-        "description": "Software Engineer based in Resistencia, Argentina. I build websites and web apps for businesses — landing pages, login and admin panels. Available for projects.",
+        "description": "Software Engineer at Gleni, based in Resistencia, Argentina. I build web and mobile apps and SDKs with React, Next.js and React Native.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Resistencia",
@@ -77,37 +77,34 @@
           "https://github.com/giulianoconti",
           "https://www.instagram.com/giulianocontii"
         ],
-        "makesOffer": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Landing page design and development",
-              "description": "Custom landing pages built with React and Next.js. Fast, SEO-optimized and mobile-friendly."
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Web application development",
-              "description": "Full web applications with authentication, database and admin panel using Next.js and Supabase."
-            }
-          }
-        ]
+        "worksFor": { "@type": "Organization", "name": "Gleni" },
+        "knowsAbout": ["React", "React Native", "Next.js", "TypeScript", "Node.js", "Python", "Django", "Web3"]
       }
     </script>
     <script>
+      // Apply the saved theme before the first paint (same key and default as
+      // ThemeContext), so the page never flashes the other theme.
       (function () {
-        var t =
-          localStorage.getItem("lp-theme") ||
-          (window.matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark");
-        document.documentElement.style.background = t === "light" ? "#fafaf8" : "#000";
+        var t = "dark";
+        try {
+          if (localStorage.getItem("theme") === "light") t = "light";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.background = t === "light" ? "#f0efea" : "#000";
       })();
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Giuliano Conti — Software Engineer</h1>
+      <p>I build web and mobile apps and SDKs with React, Next.js and React Native.</p>
+      <p>
+        <a href="https://www.linkedin.com/in/giulianoconti">LinkedIn</a> ·
+        <a href="https://github.com/giulianoconti">GitHub</a> · <a href="mailto:giuliconti1@gmail.com">Email</a> ·
+        <a href="/assets/Giuliano_Conti_CV-en.pdf">CV (PDF)</a>
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
