@@ -6,7 +6,7 @@ const dist = resolve(process.cwd(), "dist");
 const locales = {
   es: {
     htmlLang: "es-AR",
-    title: "Giuliano Conti - Software Engineer",
+    title: "Giuliano Conti - Ingeniero de Software",
     description:
       "Ingeniero de Software en Gleni, en Resistencia, Argentina. Construyo apps web, mobile y SDKs con React, Next.js y React Native.",
     ogDescription:
@@ -14,7 +14,7 @@ const locales = {
     ogImage: "https://giulianoconti.com/assets/og-image-es.jpg",
     ogLocale: "es_AR",
     ogAlt: "Giuliano Conti - Ingeniero de Software: vista previa del portfolio",
-    jobTitle: "Software Engineer",
+    jobTitle: "Ingeniero de Software",
     jsonLdDescription:
       "Ingeniero de Software en Gleni, en Resistencia, Argentina. Construyo apps web, mobile y SDKs con React, Next.js y React Native.",
   },

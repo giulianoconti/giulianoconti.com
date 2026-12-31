@@ -325,10 +325,11 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     window.history.replaceState({}, "", url.pathname + url.search + url.hash);
   }, []);
 
-  // Keep <html lang> in sync on client-side switches (the server only sets it
-  // on first load via the pre-rendered locale HTML).
+  // Keep <html lang> and the tab title in sync on client-side switches (the
+  // server only sets them on first load via the pre-rendered locale HTML).
   useEffect(() => {
     document.documentElement.lang = HTML_LANG[locale];
+    document.title = `Giuliano Conti - ${translations[locale].home.subheader}`;
   }, [locale]);
 
   const t = translations[locale];
