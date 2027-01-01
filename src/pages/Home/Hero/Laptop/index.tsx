@@ -289,6 +289,27 @@ export default function Laptop({ locale, terminalRef, onReady }: Props) {
     document.documentElement.toggleAttribute("data-zoomed", f);
   }, []);
   useEffect(() => () => document.documentElement.removeAttribute("data-zoomed"), []);
+
+  // The screen lives inside drei's preserve-3d transform, where Chromium's
+  // compositor often misses trackpad scrolling (Brave, Chrome on macOS): the
+  // terminal would not scroll. Scroll it by hand instead.
+  // (drei mounts the screen in its own React root, so listen on window.)
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      // Zoomed in, the page has nothing else to scroll: the wheel drives the
+      // terminal wherever the pointer is (bezel, background).
+      if (e.ctrlKey) return; // pinch-zoom stays the browser's
+      const onScreen = (e.target as Element | null)?.closest?.(".laptop_screen");
+      if (!onScreen && !focusedRef.current) return;
+      const body = document.querySelector<HTMLElement>(".laptop_screen .terminal_body");
+      if (!body || body.scrollHeight <= body.clientHeight) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? body.clientHeight : 1;
+      body.scrollTop += e.deltaY * unit;
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, []);
   const laptopRef = useRef<THREE.Group>(null);
   const shadowRef = useRef<THREE.Group>(null);
   const screenRef = useRef<THREE.Group>(null);
